@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aliou Élevage — Animaux Domestiques au Sénégal</title>
+  <meta name="description" content="Aliou, éleveur passionné d'animaux domestiques au Sénégal. Adoption, vente et conseils pour chiens, chats, lapins et oiseaux." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    :root {
+      --sand:    #F5E6C8;
+      --sand-light: #FBF4E6;
+      --earth:   #7A3B10;
+      --earth-dark: #5C2A08;
+      --green:   #4A7C59;
+      --green-light: #6BAA7C;
+      --gold:    #C9960C;
+      --cream:   #FAFAF5;
+      --text:    #2E1A0E;
+      --text-muted: #7A6251;
+      --white:   #FFFFFF;
+      --shadow:  0 4px 24px rgba(90,40,10,0.10);
+      --shadow-lg: 0 12px 40px rgba(90,40,10,0.16);
+      --radius:  18px;
+      --radius-sm: 10px;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background-color: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Subtle noise texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== FADE-IN ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===== NAVBAR ===== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(250,250,245,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(122,59,16,0.08);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: var(--shadow); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--earth);
+    }
+    .nav-logo span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px; height: 40px;
+      background: var(--earth);
+      border-radius: 50%;
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--earth); }
+
+    .btn-nav {
+      background: var(--earth);
+      color: var(--cream) !important;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 0.88rem !important;
+      transition: background 0.2s, transform 0.2s !important;
+    }
+    .btn-nav:hover { background: var(--earth-dark) !important; transform: translateY(-1px); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--earth);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 0;
+      background: var(--cream);
+      border-top: 1px solid rgba(122,59,16,0.08);
+      padding: 16px 24px 24px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      padding: 12px 0;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid rgba(122,59,16,0.06);
+      text-transform: uppercase;
+    }
+    .mobile-menu a:last-child { border-bottom: none; margin-top: 8px; }
+    .mobile-menu .btn-nav {
+      text-align: center;
+      padding: 12px 0;
+      border-radius: var(--radius-sm);
+      color: var(--cream) !important;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--sand-light) 0%, var(--sand) 50%, #EDD9A8 100%);
+      position: relative;
+      overflow: hidden;
+      padding-top: 72px;
+    }
+
+    /* Decorative blobs */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -80px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(74,124,89,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -100px;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(201,150,12,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(122,59,16,0.1);
+      border: 1px solid rgba(122,59,16,0.18);
+      color: var(--earth);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.08;
+      font-weight: 900;
+      color: var(--earth-dark);
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--green);
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 520px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--earth);
+      color: var(--cream);
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 4px 16px rgba(122,59,16,0.25);
+    }
+    .btn-primary:hover {
+      background: var(--earth-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(122,59,16,0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--earth);
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 2px solid var(--earth);
+      transition: all 0.25s;
+    }
+    .btn-secondary:hover {
+      background: var(--earth);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+
+    /* Hero decorative animals */
+    .hero-animals {
+      position: absolute;
+      right: 0; top: 50%;
+      transform: translateY(-50%);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 40px;
+      opacity: 0.9;
+    }
+
+    .hero-animal-card {
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: var(--radius);
+      padding: 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s;
+    }
+    .hero-animal-card:hover { transform: translateY(-4px); }
+    .hero-animal-card .emoji { font-size: 2.5rem; margin-bottom: 8px; }
+    .hero-animal-card .label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== STATS ===== */
+    .stats {
+      background: var(--earth);
+      padding: 60px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .stats::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(90deg, var(--earth-dark) 0%, var(--earth) 50%, #9B4E1A 100%);
+    }
+
+    .stats-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 20px;
+      border-right: 1px solid rgba(255,255,255,0.12);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      color: var(--sand);
+      line-height: 1;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.88rem;
+      color: rgba(245,230,200,0.7);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    /* ===== SECTION SHARED ===== */
+    section { padding: 100px 0; }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 900;
+      color: var(--earth-dark);
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      max-width: 560px;
+      font-weight: 300;
+    }
+
+    .section-header { margin-bottom: 60px; }
+
+    /* ===== CATALOGUE ===== */
+    .catalogue { background: var(--sand-light); }
+
+    .animals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .animal-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .animal-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .animal-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+
+    .animal-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .badge-dispo { background: #D4EDDA; color: #1A7A3A; }
+    .badge-adopte { background: #FEE8D0; color: #C05A00; }
+
+    .animal-body { padding: 22px; }
+    .animal-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--earth-dark);
+      margin-bottom: 4px;
+    }
+    .animal-race {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .animal-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .animal-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .animal-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    .btn-card {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--sand);
+      color: var(--earth);
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: background 0.2s, color 0.2s;
+      border: 2px solid transparent;
+    }
+    .btn-card:hover {
+      background: var(--earth);
+      color: var(--cream);
+    }
+
+    /* ===== À PROPOS ===== */
+    .about { background: var(--cream); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-image-wrapper {
+      position: relative;
+    }
+
+    .about-img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-img-placeholder {
+      width: 100%;
+      height: 480px;
+      background: linear-gradient(135deg, var(--sand) 0%, #DCBA80 100%);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-badge-float {
+      position: absolute;
+      bottom: -24px; right: -24px;
+      background: var(--green);
+      color: var(--white);
+      padding: 20px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      text-align: center;
+    }
+    .about-badge-float .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      display: block;
+      line-height: 1;
+    }
+    .about-badge-float .lbl {
+      font-size: 0.78rem;
+      opacity: 0.85;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .about-text p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .values-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 32px;
+    }
+    .value-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .value-icon {
+      width: 40px; height: 40px;
+      background: var(--sand);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    /* ===== SERVICES ===== */
+    .services { background: var(--earth-dark); }
+
+    .services .section-tag { color: var(--sand); }
+    .services .section-tag::before { background: var(--sand); }
+    .services .section-title { color: var(--sand); }
+    .services .section-subtitle { color: rgba(245,230,200,0.65); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .service-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .service-card:hover {
+      background: rgba(255,255,255,0.10);
+      transform: translateY(-4px);
+    }
+
+    .service-icon {
+      font-size: 2.8rem;
+      margin-bottom: 24px;
+    }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--sand);
+      margin-bottom: 14px;
+    }
+    .service-card p {
+      font-size: 0.95rem;
+      color: rgba(245,230,200,0.65);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    /* ===== TÉMOIGNAGES ===== */
+    .testimonials { background: var(--sand-light); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 20px; right: 28px;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--sand);
+      line-height: 1;
+    }
+
+    .stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 18px;
+    }
+    .star { color: var(--gold); font-size: 1rem; }
+
+    .testimonial-text {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 28px;
+      font-weight: 300;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .author-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--sand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .author-city {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ===== CONTACT ===== */
+    .contact { background: var(--cream); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--earth-dark);
+      margin-bottom: 16px;
+    }
+    .contact-info p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      font-weight: 300;
+      margin-bottom: 36px;
+    }
+
+    .contact-detail {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .contact-detail-icon {
+      width: 44px; height: 44px;
+      background: var(--sand);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-detail-text strong {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .contact-detail-text span {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Map placeholder */
+    .map-placeholder {
+      margin-top: 32px;
+      height: 180px;
+      background: var(--sand);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      gap: 10px;
+      font-weight: 700;
+    }
+
+    /* Form */
+    .contact-form {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+    .contact-form h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--earth-dark);
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1.5px solid rgba(122,59,16,0.12);
+      border-radius: var(--radius-sm);
+      font-family: 'Lato', sans-serif;
+      font-size: 0.98rem;
+      color: var(--text);
+      background: var(--cream);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--earth);
+      box-shadow: 0 0 0 3px rgba(122,59,16,0.08);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select { cursor: pointer; }
+
+    .form-error {
+      color: #C0392B;
+      font-size: 0.8rem;
+      margin-top: 5px;
+      display: none;
+    }
+    .form-group.has-error input,
+    .form-group.has-error select,
+    .form-group.has-error textarea {
+      border-color: #C0392B;
+    }
+    .form-group.has-error .form-error { display: block; }
+
+    .form-success {
+      display: none;
+      background: #D4EDDA;
+      border: 1px solid #A8D5B5;
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      color: #1A7A3A;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+      align-items: center;
+      gap: 10px;
+    }
+    .form-success.show { display: flex; }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--earth);
+      color: var(--cream);
+      padding: 16px;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Lato', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      letter-spacing: 0.03em;
+    }
+    .btn-submit:hover {
+      background: var(--earth-dark);
+      transform: translateY(-2px);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--text);
+      padding: 60px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .nav-logo { color: var(--sand); margin-bottom: 16px; }
+    .footer-brand .nav-logo span { background: var(--earth); }
+    .footer-brand p {
+      font-size: 0.92rem;
+      color: rgba(245,230,200,0.55);
+      line-height: 1.75;
+      font-weight: 300;
+      max-width: 280px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .social-link {
+      width: 38px; height: 38px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .social-link:hover { background: var(--earth); }
+
+    .footer-col h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sand);
+      margin-bottom: 20px;
+    }
+    .footer-col ul li {
+      margin-bottom: 12px;
+    }
+    .footer-col ul a {
+      font-size: 0.92rem;
+      color: rgba(245,230,200,0.55);
+      transition: color 0.2s;
+    }
+    .footer-col ul a:hover { color: var(--sand); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p {
+      font-size: 0.82rem;
+      color: rgba(245,230,200,0.35);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .animals-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-animals { display: none; }
+      .about-grid { gap: 48px; }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 70px 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.12); padding: 28px; }
+      .stat-item:last-child { border-bottom: none; }
+
+      .animals-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-badge-float { right: 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#accueil" class="nav-logo">
+          <span>🐾</span>
+          Aliou Élevage
+        </a>
+        <ul class="nav-links">
+          <li><a href="#accueil">Accueil</a></li>
+          <li><a href="#animaux">Animaux</a></li>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact" class="btn-nav">Adopter 🐶</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#accueil">Accueil</a>
+      <a href="#animaux">Animaux</a>
+      <a href="#about">À propos</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact" class="btn-nav">🐶 Adopter maintenant</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="accueil">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge reveal">🌍 Basé à Dakar, Sénégal</div>
+        <h1 class="reveal reveal-delay-1">
+          Des animaux<br /><em>aimés</em>, pour des<br />familles heureuses
+        </h1>
+        <p class="reveal reveal-delay-2">
+          Aliou est un éleveur passionné depuis plus de 10 ans. Chaque animal est élevé avec soin, amour et rigueur pour rejoindre votre famille dans les meilleures conditions.
+        </p>
+        <div class="hero-btns reveal reveal-delay-3">
+          <a href="#animaux" class="btn-primary">🐾 Voir les animaux</a>
+          <a href="#contact" class="btn-secondary">📞 Nous contacter</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-animals">
+      <div class="hero-animal-card"><div class="emoji">🐕</div><div class="label">Chiens</div></div>
+      <div class="hero-animal-card"><div class="emoji">🐈</div><div class="label">Chats</div></div>
+      <div class="hero-animal-card"><div class="emoji">🐇</div><div class="label">Lapins</div></div>
+      <div class="hero-animal-card"><div class="emoji">🦜</div><div class="label">Oiseaux</div></div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <div class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item reveal">
+          <span class="stat-number" data-target="120">0</span>
+          <span class="stat-label">Animaux disponibles</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-1">
+          <span class="stat-number" data-target="10">0</span>
+          <span class="stat-label">Années d'expérience</span>
+        </div>
+        <div class="stat-item reveal reveal-delay-2">
+          <span class="stat-number" data-target="350">0</span>
+          <span class="stat-label">Familles heureuses</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== CATALOGUE ===== -->
+  <section class="catalogue" id="animaux">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Nos animaux</div>
+        <h2 class="section-title">Trouvez votre compagnon<br />idéal</h2>
+        <p class="section-subtitle">Tous nos animaux sont vaccinés, vermifugés et suivis vétérinairement avant leur adoption.</p>
+      </div>
+      <div class="animals-grid">
+
+        <div class="animal-card reveal">
+          <div class="animal-img">🐕
+            <span class="animal-badge badge-dispo">Disponible</span>
+          </div>
+          <div class="animal-body">
+            <div class="animal-name">Rex</div>
+            <div class="animal-race">Berger Allemand</div>
+            <div class="animal-meta">
+              <span>🗓 2 ans</span>
+              <span>⚧ Mâle</span>
+              <span>💉 Vacciné</span>
+            </div>
+            <div class="animal-price">80 000 FCFA</div>
+            <a href="#contact" class="btn-card">En savoir plus →</a>
+          </div>
+        </div>
+
+        <div class="animal-card reveal reveal-delay-1">
+          <div class="animal-img">🐈
+            <span class="animal-badge badge-dispo">Disponible</span>
+          </div>
+          <div class="animal-body">
+            <div class="animal-name">Luna</div>
+            <div class="animal-race">Persan Blanc</div>
+            <div class="animal-meta">
+              <span>🗓 1 an</span>
+              <span>⚧ Femelle</span>
+              <span>💉 Vaccinée</span>
+            </div>
+            <div class="animal-price">45 000 FCFA</div>
+            <a href="#contact" class="btn-card">En savoir plus →</a>
+          </div>
+        </div>
+
+        <div class="animal-card reveal reveal-delay-2">
+          <div class="animal-img" style="background: #E8F4E8;">🐇
+            <span class="animal-badge badge-dispo">Disponible</span>
+          </div>
+          <div class="animal-body">
+            <div class="animal-name">Nala</div>
+            <div class="animal-race">Lapin Angora</div>
+            <div class="animal-meta">
+              <span>🗓 8 mois</span>
+              <span>⚧ Femelle</span>
+              <span>💉 Vaccinée</span>
+            </div>
+            <div class="animal-price">15 000 FCFA</div>
+            <a href="#contact" class="btn-card">En savoir plus →</a>
+          </div>
+        </div>
+
+        <div class="animal-card reveal">
+          <div class="animal-img" style="background: #FFF3E0;">🦜
+            <span class="animal-badge badge-dispo">Disponible</span>
+          </div>
+          <div class="animal-body">
+            <div class="animal-name">Kiki</div>
+            <div class="animal-race">Perroquet Gris du Gabon</div>
+            <div class="animal-meta">
+              <span>🗓 3 ans</span>
+              <span>⚧ Mâle</span>
+              <span>🗣 Parle</span>
+            </div>
+            <div class="animal-price">120 000 FCFA</div>
+            <a href="#contact" class="btn-card">En savoir plus →</a>
+          </div>
+        </div>
+
+        <div class="animal-card reveal reveal-delay-1">
+          <div class="animal-img" style="background: #FEF0F0;">🐕‍🦺
+            <span class="animal-badge badge-adopte">Adopté</span>
+          </div>
+          <div class="animal-body">
+            <div class="animal-name">Thor</div>
+            <div class="animal-race">Golden Retriever</div>
+            <div class="animal-meta">
+              <span>🗓 1 an</span>
+              <span>⚧ Mâle</span>
+              <span>💉 Vacciné</span>
+            </div>
+            <div class="animal-price">95 000 FCFA</div>
+            <a href="#contact" class="btn-card">Nous contacter →</a>
+          </div>
+        </div>
+
+        <div class="animal-card reveal reveal-delay-2">
+          <div class="animal-img" style="background: #F0F4FF;">🐈‍⬛
+            <span class="animal-badge badge-dispo">Disponible</span>
+          </div>
+          <div class="animal-body">
+            <div class="animal-name">Mimi</div>
+            <div class="animal-race">Chat Siamois</div>
+            <div class="animal-meta">
+              <span>🗓 6 mois</span>
+              <span>⚧ Femelle</span>
+              <span>💉 Vaccinée</span>
+            </div>
+            <div class="animal-price">35 000 FCFA</div>
+            <a href="#contact" class="btn-card">En savoir plus →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== À PROPOS ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrapper reveal">
+          <div class="about-img-placeholder">🧑🏾‍🌾</div>
+          <div class="about-badge-float">
+            <span class="num">10+</span>
+            <span class="lbl">ans de passion</span>
+          </div>
+        </div>
+        <div class="about-text reveal reveal-delay-1">
+          <div class="section-tag">Notre histoire</div>
+          <h2 class="section-title">Aliou, éleveur<br />par passion</h2>
+          <p>Né dans une famille d'agriculteurs au Sénégal, Aliou a grandi entouré d'animaux depuis tout petit. Cette passion est devenue son métier il y a plus de 10 ans, avec une seule conviction : chaque animal mérite le meilleur soin.</p>
+          <p>Aujourd'hui, son élevage est reconnu à Dakar et dans toute la région pour la qualité et la santé irréprochable de ses animaux. Aliou travaille en étroite collaboration avec des vétérinaires certifiés pour garantir le bien-être de chaque compagnon.</p>
+          <div class="values-list">
+            <div class="value-item">
+              <div class="value-icon">💚</div>
+              Bien-être animal avant tout
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🩺</div>
+              Suivi vétérinaire rigoureux
+            </div>
+            <div class="value-item">
+              <div class="value-icon">🤝</div>
+              Conseil et accompagnement après adoption
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SERVICES ===== -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Ce que nous offrons</div>
+        <h2 class="section-title">Nos services</h2>
+        <p class="section-subtitle">De la vente à l'adoption, en passant par les conseils, nous vous accompagnons à chaque étape.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🐾</div>
+          <h3>Vente d'animaux</h3>
+          <p>Nous proposons une sélection variée d'animaux domestiques de races reconnues, tous issus de notre élevage familial avec traçabilité garantie.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🏡</div>
+          <h3>Adoption</h3>
+          <p>Donnez une seconde chance à des animaux en attente d'une famille aimante. Nous facilitons les démarches et assurons le suivi post-adoption.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">🩺</div>
+          <h3>Conseils vétérinaires</h3>
+          <p>Bénéficiez de conseils personnalisés sur l'alimentation, la santé et l'entretien de votre animal, en partenariat avec nos vétérinaires agréés.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TÉMOIGNAGES ===== -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header reveal" style="text-align:center;">
+        <div class="section-tag" style="justify-content:center;">Témoignages</div>
+        <h2 class="section-title">Ce que disent<br />nos familles</h2>
+      </div>
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card reveal">
+          <div class="stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testimonial-text">Aliou nous a accompagnés de A à Z pour l'adoption de notre chien Rex. Il était disponible, à l'écoute et les conseils post-adoption sont vraiment précieux. Rex est en parfaite santé !</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩🏾</div>
+            <div>
+              <div class="author-name">Fatou Diallo</div>
+              <div class="author-city">📍 Dakar, Almadies</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testimonial-text">Excellent éleveur ! Notre lapine Nala est adorable et en bonne santé. L'espace de l'élevage est propre, les animaux bien entretenus. Je recommande vivement Aliou à toute ma famille.</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👨🏾</div>
+            <div>
+              <div class="author-name">Moussa Sow</div>
+              <div class="author-city">📍 Thiès</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="testimonial-text">Notre perroquet Kiki est fantastique — il parle déjà ! Aliou nous a guidés sur son alimentation et son environnement. Service irréprochable et prix très honnêtes. Merci !</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">👩🏽</div>
+            <div>
+              <div class="author-name">Aminata Ndiaye</div>
+              <div class="author-city">📍 Dakar, Plateau</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-header reveal" style="text-align:center;">
+        <div class="section-tag" style="justify-content:center;">Contact</div>
+        <h2 class="section-title">Parlons de votre<br />futur compagnon</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="reveal">
+          <h3>Nos coordonnées</h3>
+          <p>Nous sommes disponibles du lundi au samedi, de 8h à 19h. N'hésitez pas à nous appeler ou passer directement à l'élevage !</p>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div class="contact-detail-text">
+              <strong>Adresse</strong>
+              <span>Route de Rufisque, Dakar, Sénégal</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div class="contact-detail-text">
+              <strong>Téléphone</strong>
+              <span>+221 77 123 45 67</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✉️</div>
+            <div class="contact-detail-text">
+              <strong>Email</strong>
+              <span>aliou.elevage@gmail.com</span>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕐</div>
+            <div class="contact-detail-text">
+              <strong>Horaires</strong>
+              <span>Lun–Sam : 8h00 – 19h00</span>
+            </div>
+          </div>
+          <div class="map-placeholder">
+            🗺️ Carte Google Maps — Route de Rufisque, Dakar
+          </div>
+        </div>
+
+        <div class="contact-form reveal reveal-delay-1">
+          <h3>Envoyer un message</h3>
+          <div class="form-success" id="formSuccess">
+            ✅ Message envoyé ! Aliou vous répondra très vite.
+          </div>
+          <div class="form-row">
+            <div class="form-group" id="group-nom">
+              <label for="nom">Votre nom</label>
+              <input type="text" id="nom" placeholder="Ex : Fatou Diallo" />
+              <div class="form-error">Ce champ est requis.</div>
+            </div>
+            <div class="form-group" id="group-email">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="votre@email.com" />
+              <div class="form-error">Email invalide.</div>
+            </div>
+          </div>
+          <div class="form-group" id="group-animal">
+            <label for="animal">Animal souhaité</label>
+            <select id="animal">
+              <option value="">-- Choisissez un animal --</option>
+              <option value="chien">🐕 Chien</option>
+              <option value="chat">🐈 Chat</option>
+              <option value="lapin">🐇 Lapin</option>
+              <option value="oiseau">🦜 Oiseau</option>
+              <option value="autre">Autre</option>
+            </select>
+            <div class="form-error">Veuillez choisir un animal.</div>
+          </div>
+          <div class="form-group" id="group-message">
+            <label for="message">Votre message</label>
+            <textarea id="message" placeholder="Décrivez votre projet d'adoption, vos questions..."></textarea>
+            <div class="form-error">Le message est trop court (min. 10 caractères).</div>
+          </div>
+          <button class="btn-submit" onclick="submitForm()">🐾 Envoyer le message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#accueil" class="nav-logo">
+            <span>🐾</span>
+            Aliou Élevage
+          </a>
+          <p>Éleveur passionné d'animaux domestiques au Sénégal depuis plus de 10 ans. Chaque animal mérite amour et respect.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link" aria-label="Facebook">📘</a>
+            <a href="#" class="social-link" aria-label="Instagram">📸</a>
+            <a href="#" class="social-link" aria-label="WhatsApp">💬</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#accueil">Accueil</a></li>
+            <li><a href="#animaux">Nos animaux</a></li>
+            <li><a href="#about">À propos</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Animaux</h4>
+          <ul>
+            <li><a href="#animaux">🐕 Chiens</a></li>
+            <li><a href="#animaux">🐈 Chats</a></li>
+            <li><a href="#animaux">🐇 Lapins</a></li>
+            <li><a href="#animaux">🦜 Oiseaux</a></li>
+            <li><a href="#contact">Demande spéciale</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Aliou Élevage — Tous droits réservés</p>
+        <p>Fait avec ❤️ au Sénégal 🇸🇳</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // --- Navbar scroll shadow ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // --- Hamburger menu ---
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    // --- Intersection Observer for reveal animations ---
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // --- Counter animation ---
+    function animateCounter(el, target, duration = 1800) {
+      let start = 0;
+      const step = (timestamp) => {
+        if (!start) start = timestamp;
+        const progress = Math.min((timestamp - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target) + (target >= 100 ? '+' : '+');
+        if (progress < 1) requestAnimationFrame(step);
+        else el.textContent = target + '+';
+      };
+      requestAnimationFrame(step);
+    }
+
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const target = parseInt(entry.target.dataset.target);
+          animateCounter(entry.target, target);
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-number').forEach(el => counterObserver.observe(el));
+
+    // --- Form validation ---
+    function validateEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    function submitForm() {
+      let valid = true;
+
+      const nom = document.getElementById('nom');
+      const email = document.getElementById('email');
+      const animal = document.getElementById('animal');
+      const message = document.getElementById('message');
+
+      // Reset errors
+      ['nom','email','animal','message'].forEach(id => {
+        document.getElementById('group-' + id).classList.remove('has-error');
+      });
+
+      if (!nom.value.trim()) {
+        document.getElementById('group-nom').classList.add('has-error');
+        valid = false;
+      }
+      if (!validateEmail(email.value.trim())) {
+        document.getElementById('group-email').classList.add('has-error');
+        valid = false;
+      }
+      if (!animal.value) {
+        document.getElementById('group-animal').classList.add('has-error');
+        valid = false;
+      }
+      if (message.value.trim().length < 10) {
+        document.getElementById('group-message').classList.add('has-error');
+        valid = false;
+      }
+
+      if (valid) {
+        document.getElementById('formSuccess').classList.add('show');
+        nom.value = '';
+        email.value = '';
+        animal.value = '';
+        message.value = '';
+        setTimeout(() => {
+          document.getElementById('formSuccess').classList.remove('show');
+        }, 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
